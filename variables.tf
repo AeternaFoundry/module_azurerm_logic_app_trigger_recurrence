@@ -13,6 +13,11 @@ Optional:
         - at_these_hours (optional)
         - at_these_minutes (optional)
         - on_these_days (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +31,12 @@ EOT
       at_these_hours   = optional(set(number))
       at_these_minutes = optional(set(number))
       on_these_days    = optional(set(string))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
