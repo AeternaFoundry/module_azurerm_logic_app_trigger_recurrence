@@ -42,10 +42,18 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.logic_app_trigger_recurrences : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.logic_app_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.logic_app_trigger_recurrences : (
         contains(["Month", "Week", "Day", "Hour", "Minute", "Second"], v.frequency)
       )
     ])
-    error_message = "must be one of: Month, Week, Day, Hour, Minute, Second"
+    error_message = "must be one of: \"Month\", \"Week\", \"Day\", \"Hour\", \"Minute\", \"Second\""
   }
   validation {
     condition = alltrue([
@@ -69,8 +77,8 @@ EOT
         v.schedule == null || (v.schedule.on_these_days == null || (alltrue([for x in v.schedule.on_these_days : contains(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], x)])))
       )
     ])
-    error_message = "must be one of: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday"
+    error_message = "must be one of: \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\""
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
